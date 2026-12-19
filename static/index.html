@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Availability Tracker</title>
+  <meta name="description" content="Monitor your team's availability in real time with persistent SQLite storage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="app-title">Team Availability Tracker</h1>
+          <p class="app-subtitle">Monitor your team's availability in real time</p>
+        </div>
+      </div>
+
+      <button id="refresh-btn" class="refresh-btn" type="button" aria-label="Refresh team availability from server">
+        <svg class="refresh-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <div id="error-banner" class="error-banner" role="alert" aria-live="assertive" hidden>
+        <div class="error-banner-body">
+          <svg class="error-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p id="error-message" class="error-message"></p>
+        </div>
+        <div class="error-actions">
+          <button id="retry-btn" class="error-action-btn" type="button" hidden>Retry</button>
+          <button id="dismiss-error-btn" class="error-dismiss-btn" type="button" aria-label="Dismiss error notification">Dismiss</button>
+        </div>
+      </div>
+
+      <section class="summary-section" aria-label="Availability summary">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-label">Total Team Members</span>
+            <strong id="total-count" class="summary-value">—</strong>
+            <span class="summary-note">Directory records loaded</span>
+          </article>
+
+          <article class="summary-card summary-card--available">
+            <span class="summary-label">Available Members</span>
+            <strong id="available-count" class="summary-value">—</strong>
+            <span id="available-note" class="summary-note">Confirmed active</span>
+          </article>
+
+          <article class="summary-card summary-card--unavailable">
+            <span class="summary-label">Unavailable Members</span>
+            <strong id="unavailable-count" class="summary-value">—</strong>
+            <span id="unavailable-note" class="summary-note">Currently offline or away</span>
+          </article>
+        </div>
+
+        <div class="capacity-bar-wrap" aria-hidden="true">
+          <div id="capacity-bar-fill" class="capacity-bar-fill"></div>
+        </div>
+      </section>
+
+      <section class="members-section" aria-labelledby="members-heading">
+        <div class="section-toolbar">
+          <div class="section-heading-group">
+            <h2 id="members-heading" class="section-title">Team Members</h2>
+            <span id="visible-count" class="section-meta"></span>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter team members by availability">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="available" role="tab" aria-selected="false">Available</button>
+            <button type="button" class="filter-btn" data-filter="unavailable" role="tab" aria-selected="false">Unavailable</button>
+          </div>
+        </div>
+
+        <div id="members-grid" class="members-grid" aria-live="polite" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-state-message" class="empty-state-message">No team members match this filter.</p>
+          <button id="show-all-btn" class="show-all-btn" type="button">Show all members</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Team Availability Tracker · Changes are saved directly to the database.</p>
+    </footer>
+  </div>
+
+  <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

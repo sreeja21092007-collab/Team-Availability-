@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Harini Agarwal",
+    "role": "Project lead",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Deepa Gupta",
+    "role": "Frontend developer",
+    "available": false
+  },
+  {
+    "id": 3,
+    "name": "Chetan Menon",
+    "role": "Backend developer",
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Manish Gupta",
+    "role": "UI designer",
+    "available": true
+  },
+  {
+    "id": 5,
+    "name": "Vivek Verma",
+    "role": "QA tester",
+    "available": false
+  },
+  {
+    "id": 6,
+    "name": "Aditya Chatterjee",
+    "role": "Data analyst",
+    "available": true
+  },
+  {
+    "id": 7,
+    "name": "Abhishek Kumar",
+    "role": "DevOps engineer",
+    "available": true
+  },
+  {
+    "id": 8,
+    "name": "Kavya Khan",
+    "role": "Content writer",
+    "available": false
+  }
+]

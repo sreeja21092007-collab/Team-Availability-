@@ -1,0 +1,6 @@
+{
+  "name": "Team Availability Tracker",
+  "description": "Monitor and update your team's availability in real time with persistent SQLite storage, strict API validation, and failure rollback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
